@@ -1329,6 +1329,7 @@ Worker routes and durable receipts over DSH's named-provider registry.
 | function | `last_session` | `(workdir: 'Path', node: 'str') -> 'Path \| None'` |
 | function | `lower_workflow` | `(workflow: 'Any', workdir: 'Path', model_context: 'dict[str, Any] \| None', declarations: 'dict[str, Any] \| None' = None) -> 'Any'` |
 | function | `model_selection_rows` | `(route: 'dict[str, Any]', *, dsh_home: 'str \| Path \| None' = None) -> 'list[dict[str, Any]]'` |
+| function | `noting_workers` | `(sink: 'list[str]') -> 'Iterator[list[str]]'` |
 | function | `now` | `() -> 'str'` |
 | function | `observer_patch` | `(path: 'Path', route: 'dict[str, Any]', provider_config: 'dict[str, Any] \| None' = None, *, session_store: 'Path \| None' = None) -> 'None'` |
 | function | `permission_patch` | `(route: 'dict[str, Any]', *, workspace_root: 'Path \| None' = None) -> 'list[dict[str, Any]]'` |
@@ -1360,6 +1361,7 @@ Worker routes and durable receipts over DSH's named-provider registry.
 - **`last_session`** — The receipt of ``node``'s last completed model session that recorded a session id,
 - **`lower_workflow`** — Resolve explicit node workers before graph dispatch, preserving all edges.
 - **`model_selection_rows`** — Select the route's model and effort for one headless invocation of a dsh-backend worker.
+- **`noting_workers`** — Note in ``sink`` the id of every worker receipt begun in this context (this thread,
 - **`permission_patch`** — Scope DSH bypass to this runtime, without leaking through child env.
 - **`price_facts`** — What a cost-limited run prices this worker's calls by (`prices.receipt_cost`),
 - **`provider_rows`** — Declare selected provider routes to a runtime that cannot see profiles.
