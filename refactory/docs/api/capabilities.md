@@ -6060,7 +6060,7 @@ Documentation: [refactory/docs/cli.md](../../../refactory/docs/cli.md)
 
 ## cli:design
 
-Design a checked artifact. This is the default authoring mode. Equivalent to refactory run --mode design.
+Design a checked artifact. This is the default authoring mode. Equivalent to refactory run --mode design. --mode <package>/<mode> runs a design variant (a shipped mode built on design, such as team_design/design) in design's place, with design's flags; any other name is refused.
 
 Documentation: [refactory/docs/cli.md](../../../refactory/docs/cli.md)
 
@@ -6075,11 +6075,19 @@ Documentation: [refactory/docs/cli.md](../../../refactory/docs/cli.md)
         "what": "add a healthcheck endpoint"
       },
       "explanation": "Design a checked artifact \u2014 equivalent to refactory run --mode design."
+    },
+    {
+      "arguments": {
+        "check": "python3 -m unittest discover -s tests -t . -q",
+        "variant": "team_design/design",
+        "what": "add a history panel to the calculator page"
+      },
+      "explanation": "Design with a team of agents building the first attempt: the design step also writes team/brief.md and team/grader.json (a test command and an optional judge rubric), which the person approves at the strategy gate."
     }
   ],
   "interfaces": {
     "chat": "Equivalent to ceo --mode design; use the ceo operation.",
-    "cli": "refactory design \"<what you want>\" --check \"<command>\"",
+    "cli": "refactory design \"<what you want>\" --check \"<command>\" [--mode <package>/<mode>]",
     "panel": "Equivalent to ceo --mode design; use the ceo operation."
   },
   "parameters": {
@@ -6557,6 +6565,17 @@ Documentation: [refactory/docs/cli.md](../../../refactory/docs/cli.md)
       "required": false,
       "type": "integer"
     },
+    "variant": {
+      "default": "",
+      "description": "a design variant to run instead of design, with design's flags (e.g. team_design/design)",
+      "flags": [
+        "--mode"
+      ],
+      "nargs": null,
+      "positional": false,
+      "required": false,
+      "type": "string"
+    },
     "verdict": {
       "default": [],
       "description": "answer a gate up front, e.g. gate_strategy=proceed, for a run with nobody sitting at it (repeatable; --verdict is an alias of --approve)",
@@ -6616,8 +6635,8 @@ Documentation: [refactory/docs/cli.md](../../../refactory/docs/cli.md)
       "type": "string"
     }
   },
-  "purpose": "Design a checked artifact. This is the default authoring mode. Equivalent to refactory run --mode design.",
-  "reviewed_schema": "18ebf31b50b441432e97b927467153287d6ba465f181df2c65587e4ee847d803"
+  "purpose": "Design a checked artifact. This is the default authoring mode. Equivalent to refactory run --mode design. --mode <package>/<mode> runs a design variant (a shipped mode built on design, such as team_design/design) in design's place, with design's flags; any other name is refused.",
+  "reviewed_schema": "b19869c0a64bd53f6d430c635b58e5bd8fdfac9de6bb3ec91cfd104d50978729"
 }
 ```
 
@@ -19681,7 +19700,7 @@ Design, with a team of agents building the first attempt (team_build) instead of
     ],
     "interfaces": {
       "chat": "wf_open mode=team_design/design; use refactory help topic=team_design/design first",
-      "cli": "refactory run team_design/design",
+      "cli": "refactory design \"<what you want>\" --check \"<command>\" --mode team_design/design",
       "panel": "Mode picker; Run once executes enabled modes including authoring; Optimize requires a scored mode. Use chat for stepwise gates."
     },
     "purpose": "Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md and team/grader.json (a test command and an optional judge rubric), the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command's pass fraction with the pairwise judge breaking ties, and the winner is the first attempt; every later attempt, the check, the reviews and delivery are design's. Unscored.",
