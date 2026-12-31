@@ -456,6 +456,7 @@
       "reads": [
         "delivery.md",
         "design.md",
+        "team/approved.json",
         "team/brief.md",
         "team/grader.json",
         "team/tests/"
@@ -868,6 +869,7 @@
         "team/tests/"
       ],
       "writes": [
+        "team/approved.json",
         "team/tests/"
       ],
       "blocking": true,
@@ -942,6 +944,7 @@
       "reads": [
         "brief.json",
         "design.md",
+        "team/approved.json",
         "team/brief.md",
         "team/grader.json",
         "team/tests/"
