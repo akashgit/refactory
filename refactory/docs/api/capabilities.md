@@ -18158,7 +18158,7 @@ establish closed forms of sums with sympy and score what checked out. Inspect de
 
 ## team_design/design
 
-Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md, team/grader.json (a test command, an optional judge rubric and optional test paths) and, optionally, new tests under team/tests/; the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command on the seed's own test files and runner configuration with the approved new tests laid over them (a build's changes to the tests and the runner's configuration are set aside; unittest and pytest counts are read from a report the op asks for), with the pairwise judge breaking ties, and the winner -- never the seed -- with the new tests is the first attempt; every later attempt, the check, the reviews and delivery are design's. team_grade_s is the wall of one grading. Unscored.
+Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md, team/grader.json (a test command, an optional judge rubric and optional test paths) and, optionally, new tests under team/tests/; the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command on the seed's own test files and runner configuration with the approved new tests laid over them (a build's changes to the tests and the runner's configuration are set aside; unittest and pytest counts are read from a report the op asks for), with the pairwise judge breaking ties, and the winner -- never the seed -- with the new tests is the first attempt; every later attempt, the check, the reviews and delivery are design's, but an approved new test a later attempt changed or deleted is put back byte for byte, amended into that attempt, and named in the approved_tests_restored fact. team_grade_s is the wall of one grading. Unscored.
 
 ```json
 {
@@ -18311,6 +18311,11 @@ Design, with a team of agents building the first attempt (team_build) instead of
     },
     {
       "condition": null,
+      "source": "hold_approved_tests",
+      "target": "prepare_check"
+    },
+    {
+      "condition": null,
       "source": "join_explore",
       "target": "record_graph_context"
     },
@@ -18327,7 +18332,7 @@ Design, with a team of agents building the first attempt (team_build) instead of
     {
       "condition": null,
       "source": "materialise",
-      "target": "prepare_check"
+      "target": "hold_approved_tests"
     },
     {
       "condition": null,
@@ -18814,6 +18819,14 @@ Design, with a team of agents building the first attempt (team_build) instead of
       "kind": "gate",
       "knobs": [],
       "notes": "{{design_card}}\n\n{{team_card}}\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nYour approval. Nothing is built until you answer.\n\n  Decisions waiting: {{decisions_count}}. Approving accepts the recommended answers.\n  After you approve: {{delivery}}.\n\n  approve        build it as designed       (add a note to answer a decision: approve 1b)\n  change ...     say what to change; the design is revised and shown again ({{change_budget}} left)\n  ask ...        ask anything about the design; asking decides nothing\n  stop           end the run; nothing is built or installed",
+      "role": "ceo"
+    },
+    {
+      "call": "refactory_packages.team_design.held_tests:hold_approved_tests",
+      "id": "hold_approved_tests",
+      "kind": "op",
+      "knobs": [],
+      "notes": "put back, byte for byte, any approved new test this attempt changed or deleted, amended into the attempt, and name it",
       "role": "ceo"
     },
     {
@@ -19715,8 +19728,8 @@ Design, with a team of agents building the first attempt (team_build) instead of
       "cli": "refactory design \"<what you want>\" --check \"<command>\" --mode team_design/design",
       "panel": "Mode picker; Run once executes enabled modes including authoring; Optimize requires a scored mode. Use chat for stepwise gates."
     },
-    "purpose": "Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md, team/grader.json (a test command, an optional judge rubric and optional test paths) and, optionally, new tests under team/tests/; the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command on the seed's own test files and runner configuration with the approved new tests laid over them (a build's changes to the tests and the runner's configuration are set aside; unittest and pytest counts are read from a report the op asks for), with the pairwise judge breaking ties, and the winner -- never the seed -- with the new tests is the first attempt; every later attempt, the check, the reviews and delivery are design's. team_grade_s is the wall of one grading. Unscored.",
-    "reviewed_schema": "7ba5ea2dbba47b28d817bfe1fa76eb78405047247aa4ef47e1cf0d03d744d357"
+    "purpose": "Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md, team/grader.json (a test command, an optional judge rubric and optional test paths) and, optionally, new tests under team/tests/; the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command on the seed's own test files and runner configuration with the approved new tests laid over them (a build's changes to the tests and the runner's configuration are set aside; unittest and pytest counts are read from a report the op asks for), with the pairwise judge breaking ties, and the winner -- never the seed -- with the new tests is the first attempt; every later attempt, the check, the reviews and delivery are design's, but an approved new test a later attempt changed or deleted is put back byte for byte, amended into that attempt, and named in the approved_tests_restored fact. team_grade_s is the wall of one grading. Unscored.",
+    "reviewed_schema": "e144880772652cc2f87f184d02065013f331d44b8eae83cfa9792fe56c0b9c6b"
   }
 }
 ```

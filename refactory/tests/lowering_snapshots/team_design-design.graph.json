@@ -471,6 +471,23 @@
       "max_iterations": 4,
       "_type": "GateNode"
     },
+    "hold_approved_tests": {
+      "id": "hold_approved_tests",
+      "reads": [
+        "team/approved.json",
+        "team/tests/"
+      ],
+      "writes": [
+        "changed-functions.json",
+        "changes.diff"
+      ],
+      "blocking": true,
+      "command": "python -m refactory_dsh.run refactory_packages.team_design.held_tests:hold_approved_tests",
+      "callable_name": "refactory_packages.team_design.held_tests:hold_approved_tests",
+      "notes": "put back, byte for byte, any approved new test this attempt changed or deleted, amended into the attempt, and name it",
+      "command_timeout_s": 3600,
+      "_type": "FnNode"
+    },
     "join_explore": {
       "id": "join_explore",
       "reads": [],
@@ -1153,6 +1170,11 @@
       "condition": "proceed"
     },
     {
+      "source": "hold_approved_tests",
+      "target": "prepare_check",
+      "condition": null
+    },
+    {
       "source": "join_explore",
       "target": "record_graph_context",
       "condition": null
@@ -1169,7 +1191,7 @@
     },
     {
       "source": "materialise",
-      "target": "prepare_check",
+      "target": "hold_approved_tests",
       "condition": null
     },
     {
