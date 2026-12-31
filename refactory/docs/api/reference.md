@@ -1315,7 +1315,7 @@ Worker routes and durable receipts over DSH's named-provider registry.
 | class | `StepRoutes` | `(base: 'dict[str, Any]', role_routes: 'dict[str, Any] \| None' = None, node_routes: 'dict[str, Any] \| None' = None) -> 'None'` |
 | function | `account_usage` | `(budget: 'Any', receipt: 'dict[str, Any]', *, final: 'bool' = False, ended_by: 'str \| None' = None) -> 'None'` |
 | function | `agent_roles` | `(state: 'dict[str, Any]') -> 'dict[str, str]'` |
-| function | `begin` | `(workdir: 'Path', route: 'dict[str, Any]', *, node: 'str' = '', role: 'str' = 'worker', tool_policy: 'str' = '') -> 'Path'` |
+| function | `begin` | `(workdir: 'Path', route: 'dict[str, Any]', *, node: 'str' = '', role: 'str' = 'worker', tool_policy: 'str' = '', price_facts: 'dict[str, Any] \| None' = None) -> 'Path'` |
 | function | `bundled_claude_code` | `(runtime_root: 'Path \| str') -> 'dict[str, str] \| None'` |
 | function | `capabilities` | `(backend: 'str') -> 'dict[str, Any]'` |
 | function | `claude_code_compaction` | `(runtime_root: 'Path \| str') -> 'dict[str, Any] \| None'` |
@@ -1332,6 +1332,7 @@ Worker routes and durable receipts over DSH's named-provider registry.
 | function | `now` | `() -> 'str'` |
 | function | `observer_patch` | `(path: 'Path', route: 'dict[str, Any]', provider_config: 'dict[str, Any] \| None' = None, *, session_store: 'Path \| None' = None) -> 'None'` |
 | function | `permission_patch` | `(route: 'dict[str, Any]', *, workspace_root: 'Path \| None' = None) -> 'list[dict[str, Any]]'` |
+| function | `price_facts` | `(route: 'dict[str, Any]', provider_config: 'dict[str, Any] \| None', *, environment: 'Mapping[str, str \| None]', granted: 'Mapping[str, str \| None] \| None' = None) -> 'dict[str, Any]'` |
 | function | `provider_rows` | `(route: 'dict[str, Any]', provider_config: 'dict[str, Any] \| None') -> 'list[dict[str, Any]]'` |
 | function | `resolve_route` | `(base: 'dict[str, Any]', *, role: 'str' = 'worker', node: 'str' = '', role_routes: 'dict[str, Any] \| None' = None, node_routes: 'dict[str, Any] \| None' = None) -> 'dict[str, Any]'` |
 | function | `resumable` | `(client: 'Any', workdir: 'Path', node: 'str', facts: 'dict[str, Any]') -> 'Any'` |
@@ -1348,6 +1349,7 @@ Worker routes and durable receipts over DSH's named-provider registry.
 - **`StepRoutes`** — The routes a run names -- its own, and each role's and node's in its route maps --
 - **`account_usage`** — Keep measured DSH calls while exposing incomplete delegated coverage.
 - **`agent_roles`** — Each agent node of a mode state and the worker role it is dispatched under.
+- **`begin`** — Start a worker's receipt. ``price_facts`` (`price_facts`) is recorded when given:
 - **`bundled_claude_code`** — The Claude Code bundled with the Agent SDK the installed adapter resolves:
 - **`claude_code_compaction`** — Whether claude_code workers compact, and what of the person's they override.
 - **`claude_code_minimum`** — The oldest Claude Code version ``model`` runs on, or empty when none is known.
@@ -1359,6 +1361,7 @@ Worker routes and durable receipts over DSH's named-provider registry.
 - **`lower_workflow`** — Resolve explicit node workers before graph dispatch, preserving all edges.
 - **`model_selection_rows`** — Select the route's model and effort for one headless invocation of a dsh-backend worker.
 - **`permission_patch`** — Scope DSH bypass to this runtime, without leaking through child env.
+- **`price_facts`** — What a cost-limited run prices this worker's calls by (`prices.receipt_cost`),
 - **`provider_rows`** — Declare selected provider routes to a runtime that cannot see profiles.
 - **`resolve_route`** — Explicit node overrides role overrides run; runtime supplies empty fields.
 - **`resumable`** — ``client``, set to continue ``node``'s last session when the run's facts ask for it
