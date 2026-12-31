@@ -949,7 +949,7 @@
       "command": "python -m refactory_dsh.run refactory_packages.team_design.ops:team_build",
       "callable_name": "refactory_packages.team_design.ops:team_build",
       "notes": "a team of agents builds the first attempt, each build sealed in a clone of its own, graded by the approved test command and judge; the winner's change is the emission",
-      "command_timeout_s": 159000,
+      "command_timeout_s": 3600,
       "_type": "FnNode"
     },
     "widen_research": {
@@ -1377,6 +1377,7 @@
     "team_agents": 2.0,
     "team_builds": 6.0,
     "team_time_s": 3000.0,
+    "team_grade_s": 180.0,
     "team_seed": 0.0,
     "apply_corrections__system_prompt": "",
     "classify_reloop__system_prompt": "",
@@ -1768,6 +1769,17 @@
       "values": [],
       "frozen": false,
       "description": "the team's time envelope, in seconds; never more than its op's timeout allows",
+      "required": false
+    },
+    "team_grade_s": {
+      "default": 180,
+      "kind": "int",
+      "lo": 10,
+      "hi": 1800,
+      "enum": [],
+      "values": [],
+      "frozen": false,
+      "description": "the most one grading runs, in seconds: the test command on one candidate, ended at this wall whatever it prints",
       "required": false
     },
     "team_seed": {

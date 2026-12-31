@@ -18158,7 +18158,7 @@ establish closed forms of sums with sympy and score what checked out. Inspect de
 
 ## team_design/design
 
-Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md and team/grader.json (a test command and an optional judge rubric), the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command's pass fraction with the pairwise judge breaking ties, and the winner is the first attempt; every later attempt, the check, the reviews and delivery are design's. Unscored.
+Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md and team/grader.json (a test command, an optional judge rubric and optional test paths), the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command on the seed's own test files (a build's changes to them are set aside; unittest and pytest counts are read from a report the op asks for), with the pairwise judge breaking ties, and the winner -- never the seed -- is the first attempt; every later attempt, the check, the reviews and delivery are design's. team_grade_s is the wall of one grading. Unscored.
 
 ```json
 {
@@ -19085,7 +19085,7 @@ Design, with a team of agents building the first attempt (team_build) instead of
         "team_agents",
         "team_builds",
         "team_time_s",
-        "check_timeout_s",
+        "team_grade_s",
         "team_seed"
       ],
       "notes": "a team of agents builds the first attempt, each build sealed in a clone of its own, graded by the approved test command and judge; the winner's change is the emission",
@@ -19632,6 +19632,18 @@ Design, with a team of agents building the first attempt (team_build) instead of
       "value": 6,
       "values": []
     },
+    "team_grade_s": {
+      "default": 180,
+      "description": "the most one grading runs, in seconds: the test command on one candidate, ended at this wall whatever it prints",
+      "frozen": false,
+      "kind": "int",
+      "range": [
+        10,
+        1800
+      ],
+      "value": 180,
+      "values": []
+    },
     "team_seed": {
       "default": 0,
       "description": "the seed of the team's draws",
@@ -19703,8 +19715,8 @@ Design, with a team of agents building the first attempt (team_build) instead of
       "cli": "refactory design \"<what you want>\" --check \"<command>\" --mode team_design/design",
       "panel": "Mode picker; Run once executes enabled modes including authoring; Optimize requires a scored mode. Use chat for stepwise gates."
     },
-    "purpose": "Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md and team/grader.json (a test command and an optional judge rubric), the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command's pass fraction with the pairwise judge breaking ties, and the winner is the first attempt; every later attempt, the check, the reviews and delivery are design's. Unscored.",
-    "reviewed_schema": "4e6dec3197b57734545b2aca277ff45d8b69f20372a74ba0b7a82b7fa03c783f"
+    "purpose": "Design, with a team of agents building the first attempt (team_build) instead of design's single builder: the design step also writes team/brief.md and team/grader.json (a test command, an optional judge rubric and optional test paths), the strategy gate shows them and binds its verdict to their hash, the team's builds run sealed in clones and are graded by the command on the seed's own test files (a build's changes to them are set aside; unittest and pytest counts are read from a report the op asks for), with the pairwise judge breaking ties, and the winner -- never the seed -- is the first attempt; every later attempt, the check, the reviews and delivery are design's. team_grade_s is the wall of one grading. Unscored.",
+    "reviewed_schema": "2138a39b45709951cc6aec3ce836e5ae87408895d7bacd96aaedbcb3506708f4"
   }
 }
 ```
