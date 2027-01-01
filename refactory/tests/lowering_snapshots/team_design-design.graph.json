@@ -1817,11 +1817,11 @@
       "default": 0,
       "kind": "int",
       "lo": 0,
-      "hi": 2147483647,
+      "hi": null,
       "enum": [],
       "values": [],
-      "frozen": false,
-      "description": "the seed of the team's draws",
+      "frozen": true,
+      "description": "the seed of the team's draws; frozen, so a score measures the team rather than the draw",
       "required": false
     },
     "apply_corrections__system_prompt": {
